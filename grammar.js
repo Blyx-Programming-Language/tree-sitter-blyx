@@ -1,6 +1,6 @@
 const comma = rule => optional(seq(rule, repeat(seq(",", rule)), optional(",")));
 
-module.exports = grammar({
+export default grammar({
   name: "blyx",
   word: $ => $.identifier,
   externals: $ => [$.block_comment],

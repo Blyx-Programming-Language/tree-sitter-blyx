@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-blyx",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tree-sitter parser for the Blyx programming language",
   "type": "module",
   "repository": {

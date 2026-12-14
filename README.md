@@ -36,10 +36,10 @@ The corpus exercises a nested comment, a function with a typed argument, integer
 
 ## Bindings and editor setup
 
-The [v0.2.0 downloads](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.0) include packages for parsing Blyx from other tools. Verify them against `SHA256SUMS`. Building a binding from source needs a C compiler. The generated parser and scanner are included.
+The [v0.2.1 downloads](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1) include packages for parsing Blyx from other tools. Verify them against `SHA256SUMS`. Building a binding from source needs a C compiler. The generated parser and scanner are included.
 
-- **Node.js 22 or later**. Run `npm install tree-sitter@0.25 ./tree-sitter-blyx-0.2.0.tgz`. Import `Parser` from `tree-sitter` and the default language from `tree-sitter-blyx`. After `const parser = new Parser()`, call `parser.setLanguage(language)` and `parser.parse("fn main() {}")`.
-- **Python 3.10 or later**. Install `tree-sitter==0.25.2` and the wheel for your platform or the source archive `tree_sitter_blyx-0.2.0.tar.gz`. Import `Language, Parser` from `tree_sitter` and `tree_sitter_blyx`. Use `Parser(Language(tree_sitter_blyx.language())).parse(b"fn main() {}")`.
+- **Node.js 22 or later**. Run `npm install tree-sitter@0.25 ./tree-sitter-blyx-0.2.1.tgz`. Import `Parser` from `tree-sitter` and the default language from `tree-sitter-blyx`. After `const parser = new Parser()`, call `parser.setLanguage(language)` and `parser.parse("fn main() {}")`.
+- **Python 3.10 or later**. Install `tree-sitter==0.25.2` and the wheel for your platform or the source archive `tree_sitter_blyx-0.2.1.tar.gz`. Import `Language, Parser` from `tree_sitter` and `tree_sitter_blyx`. Use `Parser(Language(tree_sitter_blyx.language())).parse(b"fn main() {}")`.
 - **Rust**. Run `cargo test --locked` in a checkout to try the parser and the example in `bindings/rust/lib.rs`. Use `parser.set_language(&tree_sitter_blyx::LANGUAGE.into())` with a compatible Tree-sitter parser.
 
 Install the [Blyx CLI](https://www.blyx-lang.space/download) on your PATH for diagnostics, hover, go to definition and rename. Both editors invoke `blyx lsp` over standard I/O. Open the folder containing `Blyx.toml` for project-wide renames.
