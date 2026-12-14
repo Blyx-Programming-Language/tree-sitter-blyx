@@ -44,6 +44,6 @@ The [v0.2.1 downloads](https://github.com/Blyx-Programming-Language/tree-sitter-
 
 Install the [Blyx CLI](https://www.blyx-lang.space/download) on your PATH for diagnostics, hover, go to definition and rename. Both editors invoke `blyx lsp` over standard I/O. Open the folder containing `Blyx.toml` for project-wide renames.
 
-- **Helix**. Merge [languages.toml](editors/helix/languages.toml) into your user configuration. Copy [highlights.scm](editors/helix/queries/blyx/highlights.scm) to `runtime/queries/blyx/highlights.scm` under your Helix configuration directory. Fetch and build the grammar, then check `hx --health blyx`.
+- **Helix**. Merge [languages.toml](editors/helix/languages.toml) into your user configuration. Copy the [query files](editors/helix/queries/blyx) to `runtime/queries/blyx/` under your Helix configuration directory. Fetch and build the grammar, then check `hx --health blyx`.
 - **Neovim 0.11 or later**. Load [blyx.lua](editors/neovim/blyx.lua) from your init file. Language server features work independently of the optional local parser. See [the Linux test](test/editors.sh) for the runtime files.
 - **IntelliJ IDEA**. Extract `Blyx.tmbundle.zip`. Enable the bundled TextMate Bundles plugin, open Settings → Editor → TextMate Bundles and add the extracted `Blyx.tmbundle` directory for syntax highlighting. See the [JetBrains import guide](https://www.jetbrains.com/help/idea/textmate.html). Rebuild the archive with `python editors/jetbrains/build_bundle.py Blyx.tmbundle.zip`.

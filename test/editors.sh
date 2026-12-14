@@ -23,7 +23,7 @@ mkdir -p "$n/parser" "$n/queries/blyx" "$HELIX_RUNTIME/grammars" "$HELIX_RUNTIME
 cc -shared -fPIC -Isrc -o "$n/parser/blyx.so" src/parser.c src/scanner.c
 cp "$n/parser/blyx.so" "$HELIX_RUNTIME/grammars/blyx.so"
 cp queries/highlights.scm "$n/queries/blyx/"
-cp editors/helix/queries/blyx/highlights.scm "$HELIX_RUNTIME/queries/blyx/"
+cp editors/helix/queries/blyx/*.scm "$HELIX_RUNTIME/queries/blyx/"
 cp editors/helix/languages.toml "$XDG_CONFIG_HOME/helix/"
 cp editors/neovim/blyx.lua "$n/init.lua"
 echo "pub fn add(x: i64) -> i64 { x + 1 }" > "$HOME/demo/src/test.blyx"
@@ -32,6 +32,8 @@ hx --health blyx | tee "$t/health"
 grep -q "✓.*blyx:" "$t/health"
 grep -q "Tree-sitter parser:.*✓" "$t/health"
 grep -q "Highlight queries:.*✓" "$t/health"
+grep -q "Textobject queries:.*✓" "$t/health"
+grep -q "Indent queries:.*✓" "$t/health"
 cat > "$HOME/test.lua" <<'LUA'
 vim.cmd('filetype plugin on')
 dofile(vim.env.HOME..'/.config/nvim/init.lua')
