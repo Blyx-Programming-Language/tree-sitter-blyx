@@ -27,7 +27,9 @@ jobs:
           for package in *.whl *.tar.gz; do
             sum=$(sha256sum "$package")
             grep -Fx -- "$sum" SHA256SUMS
-            mv -- "$package" dist/
+            # Plain linux_x86_64 is a GitHub download. PyPI needs a manylinux
+            # or musllinux tag, so Linux installs build from the source archive.
+            [[ "$package" == *-linux_*.whl ]] || mv -- "$package" dist/
           done
       - uses: actions/upload-artifact@v4
         with:
