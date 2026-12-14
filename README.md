@@ -36,11 +36,50 @@ The corpus exercises a nested comment, a function with a typed argument, integer
 
 ## Bindings and editor setup
 
-The [v0.2.1 downloads](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1) include packages for parsing Blyx from other tools. Verify them against `SHA256SUMS`. Building a binding from source needs a C compiler. The generated parser and scanner are included.
+### Node.js
 
-- **Node.js 22 or later**. Run `npm install tree-sitter@0.25 ./tree-sitter-blyx-0.2.1.tgz`. Import `Parser` from `tree-sitter` and the default language from `tree-sitter-blyx`. After `const parser = new Parser()`, call `parser.setLanguage(language)` and `parser.parse("fn main() {}")`.
-- **Python 3.10 or later**. Install `tree-sitter==0.25.2` and the wheel for your platform or the source archive `tree_sitter_blyx-0.2.1.tar.gz`. Import `Language, Parser` from `tree_sitter` and `tree_sitter_blyx`. Use `Parser(Language(tree_sitter_blyx.language())).parse(b"fn main() {}")`.
-- **Rust**. Run `cargo test --locked` in a checkout to try the parser and the example in `bindings/rust/lib.rs`. Use `parser.set_language(&tree_sitter_blyx::LANGUAGE.into())` with a compatible Tree-sitter parser.
+Install the [npm package](https://www.npmjs.com/package/tree-sitter-blyx/v/0.2.1) with Node.js 22 or later, Python and the native C/C++ build tools used by node-gyp.
+
+```sh
+npm install tree-sitter@0.25.1 tree-sitter-blyx@0.2.1
+```
+
+Save this as `check.mjs` and run `node check.mjs`. The first program parses cleanly. The second is missing a closing parenthesis and brace.
+
+```js
+import Parser from "tree-sitter";
+import blyx from "tree-sitter-blyx";
+
+const parser = new Parser();
+parser.setLanguage(blyx);
+console.log(parser.parse("fn main() {}").rootNode.hasError); // false
+console.log(parser.parse("fn main( {").rootNode.hasError);   // true
+```
+
+### Python
+
+Use Python 3.10 or later in a virtual environment. [PyPI](https://pypi.org/project/tree-sitter-blyx/0.2.1/) provides CPython wheels for Windows x64 and macOS universal2. On Linux, pip builds the source distribution and needs a C compiler and Python development headers.
+
+```sh
+python -m pip install tree-sitter==0.25.2 tree-sitter-blyx==0.2.1
+```
+
+```python
+from tree_sitter import Language, Parser
+import tree_sitter_blyx
+
+parser = Parser(Language(tree_sitter_blyx.language()))
+assert not parser.parse(b"fn main() {}").root_node.has_error
+assert parser.parse(b"fn main( {").root_node.has_error
+```
+
+### Rust and manual downloads
+
+The [Rust crate](https://crates.io/crates/tree-sitter-blyx/0.2.1) exports `LANGUAGE`. See the [typed function example](bindings/rust/lib.rs) or run `cargo test --locked` in a checkout.
+
+The [GitHub release](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1) also includes a Linux x86-64 wheel tested on Ubuntu 24.04, the Node.js archive and the TextMate bundle. Verify downloads against `SHA256SUMS`. The generated C parser and scanner are included in the source packages.
+
+### Editors
 
 Install the [Blyx CLI](https://www.blyx-lang.space/download) on your PATH for diagnostics, hover, go to definition and rename. Both editors invoke `blyx lsp` over standard I/O. Open the folder containing `Blyx.toml` for project-wide renames.
 
