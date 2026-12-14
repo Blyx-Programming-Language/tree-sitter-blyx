@@ -1,16 +1,56 @@
 {
   "name": "tree-sitter-blyx",
-  "version": "0.1.0",
-  "description": "Blyx parser and syntax highlighters",
+  "version": "0.2.0",
+  "description": "Tree-sitter parser for the Blyx programming language",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blyx-Programming-Language/tree-sitter-blyx.git"
+  },
   "license": "MIT",
-  "repository": "github:Blyx-lang-space/tree-sitter-blyx",
-  "private": true,
-  "scripts": {
-    "test:highlighters": "node test/highlighters.mjs"
+  "author": {
+    "name": "Blyx contributors"
+  },
+  "main": "./bindings/node/index.js",
+  "types": "./bindings/node/index.d.ts",
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "blyx"
+  ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "binding.gyp",
+    "prebuilds/**",
+    "bindings/node/*",
+    "queries/*",
+    "src/**",
+    "*.wasm",
+    "highlighters/*"
+  ],
+  "dependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
     "highlight.js": "11.11.1",
     "prismjs": "1.30.0",
-    "shiki": "4.6.0"
+    "shiki": "4.6.0",
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "install": "node-gyp-build",
+    "test": "node --test bindings/node/binding_test.js && npm run test:highlighters",
+    "test:highlighters": "node test/highlighters.mjs"
   }
 }

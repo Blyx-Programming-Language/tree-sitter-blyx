@@ -13,7 +13,7 @@ tree-sitter parse -p . program.blyx
 tree-sitter query -p . queries/tags.scm program.blyx
 ```
 
-Use `queries/highlights.scm` for tokens and `queries/tags.scm` for definitions and references. Neovim can load a locally compiled parser as `parser/blyx` with your platform’s shared-library extension. Put the highlights query in `queries/blyx/highlights.scm` on the runtime path, register the extension with `vim.filetype.add({ extension = { blyx = 'blyx' } })`, and call `vim.treesitter.start(0, 'blyx')` in a Blyx buffer. Helix accepts a custom language and grammar in `languages.toml`; name both `blyx`, set `scope = "source.blyx"`, set `file-types = ["blyx"]`, and use this repository as the grammar source. Pin a release commit, then run `hx --grammar fetch` and `hx --grammar build`.
+Use `queries/highlights.scm` for tokens and `queries/tags.scm` for definitions and references.
 
 ## Highlight source on the web
 
@@ -33,3 +33,17 @@ npm run test:highlighters
 ```
 
 The corpus exercises a nested comment, a function with a typed argument, integer ranges, and vector expressions. The parser was also checked against the compiler's portable examples, conformance programs, and self-hosting source.
+
+## Bindings and editor setup
+
+The [v0.2.0 downloads](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.0) include packages for parsing Blyx from other tools. Verify them against `SHA256SUMS`. Building a binding from source needs a C compiler. The generated parser and scanner are included.
+
+- **Node.js 22 or later**. Run `npm install tree-sitter@0.25 ./tree-sitter-blyx-0.2.0.tgz`. Import `Parser` from `tree-sitter` and the default language from `tree-sitter-blyx`. After `const parser = new Parser()`, call `parser.setLanguage(language)` and `parser.parse("fn main() {}")`.
+- **Python 3.10 or later**. Install `tree-sitter==0.25.2` and the wheel for your platform or the source archive `tree_sitter_blyx-0.2.0.tar.gz`. Import `Language, Parser` from `tree_sitter` and `tree_sitter_blyx`. Use `Parser(Language(tree_sitter_blyx.language())).parse(b"fn main() {}")`.
+- **Rust**. Run `cargo test --locked` in a checkout to try the parser and the example in `bindings/rust/lib.rs`. Use `parser.set_language(&tree_sitter_blyx::LANGUAGE.into())` with a compatible Tree-sitter parser.
+
+Install the [Blyx CLI](https://www.blyx-lang.space/download) on your PATH for diagnostics, hover, go to definition and rename. Both editors invoke `blyx lsp` over standard I/O. Open the folder containing `Blyx.toml` for project-wide renames.
+
+- **Helix**. Merge [languages.toml](editors/helix/languages.toml) into your user configuration. Copy [highlights.scm](editors/helix/queries/blyx/highlights.scm) to `runtime/queries/blyx/highlights.scm` under your Helix configuration directory. Fetch and build the grammar, then check `hx --health blyx`.
+- **Neovim 0.11 or later**. Load [blyx.lua](editors/neovim/blyx.lua) from your init file. Language server features work independently of the optional local parser. See [the Linux test](test/editors.sh) for the runtime files.
+- **IntelliJ IDEA**. Extract `Blyx.tmbundle.zip`. Enable the bundled TextMate Bundles plugin, open Settings → Editor → TextMate Bundles and add the extracted `Blyx.tmbundle` directory for syntax highlighting. See the [JetBrains import guide](https://www.jetbrains.com/help/idea/textmate.html). Rebuild the archive with `python editors/jetbrains/build_bundle.py Blyx.tmbundle.zip`.

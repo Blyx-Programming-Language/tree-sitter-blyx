@@ -1,12 +1,17 @@
+[language-server.blyx]
+command = "blyx"
+args = ["lsp"]
+
 [[language]]
 name = "blyx"
 scope = "source.blyx"
 file-types = ["blyx"]
 roots = ["Blyx.toml"]
+language-servers = ["blyx"]
 comment-token = "//"
 block-comment-tokens = { start = "/*", end = "*/" }
 indent = { tab-width = 4, unit = "    " }
 
 [[grammar]]
 name = "blyx"
-source = { git = "https://github.com/Blyx-lang-space/tree-sitter-blyx", rev = "e811d4f9803c9e86e55ec75b7a7424b24a6877b8" }
+source = { git = "https://github.com/Blyx-Programming-Language/tree-sitter-blyx", rev = "a70ed8695adf71a8f002dc3a16582057cc4017b8" }

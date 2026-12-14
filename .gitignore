@@ -3,3 +3,10 @@ build/
 *.dll
 *.dylib
 *.so
+target/
+dist/
+*.egg-info/
+__pycache__/
+*.pyd
+.venv/
+*.tgz

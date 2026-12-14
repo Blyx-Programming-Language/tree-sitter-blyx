@@ -1,0 +1,4 @@
+include src/parser.c src/scanner.c
+recursive-include src/tree_sitter *.h
+recursive-include queries *.scm
+include bindings/python/tree_sitter_blyx/py.typed

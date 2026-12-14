@@ -13,7 +13,7 @@
     }
   ],
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "description": "Tree-sitter parser for the Blyx programming language",
     "authors": [
@@ -22,10 +22,13 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/Blyx-lang-space/tree-sitter-blyx"
+      "repository": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx"
     }
   },
   "bindings": {
-    "c": true
+    "c": true,
+    "node": true,
+    "rust": true,
+    "python": true
   }
 }
