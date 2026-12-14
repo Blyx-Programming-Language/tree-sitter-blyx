@@ -13,10 +13,17 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 24 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: npm ci
+      - if: runner.os != 'Windows'
+        run: npm ci
+      # Windows images with several VS instances can overflow the discovery
+      # buffer in npm's bundled node-gyp. Build the addon with a pinned tool.
+      - if: runner.os == 'Windows'
+        run: npm ci --ignore-scripts
+      - if: runner.os == 'Windows'
+        run: npm exec --yes --package=node-gyp@13.2.0 -- node-gyp rebuild
       - run: npm test
       - run: python -m pip install build "tree-sitter==0.25.2"
       - run: python -m build
